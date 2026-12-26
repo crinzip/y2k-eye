@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Everything runs in this tab. This rule stops the page from loading anything from another server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>crinzip/y2k-eye</title>
+<meta name="description" content="A soft, full-screen Y2K eye that follows your cursor and blinks.">
+<meta property="og:title" content="y2k-eye">
+<meta property="og:description" content="A soft, full-screen Y2K eye that follows your cursor and blinks.">
+<meta property="og:image" content="https://crinzip.github.io/y2k-eye/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4fbfa">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-apple.png">
+<link rel="modulepreload" href="shaders.js">
+<script type="module" src="eye.js"></script>
+<style>
+  @font-face { font-family: Michroma; src: url(assets/Michroma.woff2) format('woff2'); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f4fbfa; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; touch-action: none; }
+  canvas.ready { opacity: 1; }
+  #link { position: fixed; right: 30px; bottom: max(28px, env(safe-area-inset-bottom)); font: 17px/1 Michroma, Eurostile, sans-serif; letter-spacing: .02em; color: #2f6f74; text-decoration: none; }
+  #link::after { content: ''; position: absolute; inset: -14px; }   /* easier to hit */
+  #link:focus-visible { outline: 1px solid #2f6f74; outline-offset: 8px; }
+  /* While the picture runs, this text is see-through: eye.js draws the visible copy into the picture, under the blur and tape effects. */
+  .live #link { color: transparent; }
+  /* A still picture stands in when WebGL2 is missing. */
+  .still { background: #f4fbfa url(assets/open.webp) 36% 45% / cover no-repeat; }
+  .still canvas { display: none; }
+</style>
+</head>
+<body>
+<canvas id="eye" role="img" aria-label="A soft, mint-coloured eye that follows the cursor and blinks"></canvas>
+<a id="link" href="https://crinzip.com/">@crinzip</a>
+</body>
+</html>
